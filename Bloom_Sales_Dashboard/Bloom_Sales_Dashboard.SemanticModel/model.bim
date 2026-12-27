@@ -1,0 +1,1485 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Orders\",\"Products\",\"Customers\",\"DimDate\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "relationships": [
+      {
+        "name": "rel_Orders_Products",
+        "fromColumn": "ProductID",
+        "fromTable": "Orders",
+        "toColumn": "ProductID",
+        "toTable": "Products"
+      },
+      {
+        "name": "rel_Orders_Customers",
+        "fromColumn": "CustomerID",
+        "fromTable": "Orders",
+        "toColumn": "CustomerID",
+        "toTable": "Customers"
+      },
+      {
+        "name": "rel_Orders_DimDate",
+        "fromColumn": "OrderDate",
+        "fromTable": "Orders",
+        "toColumn": "Date",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "a20c6f8a-361f-4d78-8735-d0cb583787a3",
+        "fromColumn": "SignupDate",
+        "fromTable": "Customers",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_e43339ba-fd98-4830-b8d9-e0654e9b6b86"
+      },
+      {
+        "name": "782e65bb-acca-40cc-9ffe-410629aa26f4",
+        "fromColumn": "Date",
+        "fromTable": "DimDate",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_90b66deb-ebfb-44c9-b5e0-3bf277a9ee4b"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Orders",
+        "columns": [
+          {
+            "name": "OrderID",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "e4d0c2fd6a7e41af852e",
+            "sourceColumn": "OrderID"
+          },
+          {
+            "name": "OrderDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              },
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "isHidden": true,
+            "lineageTag": "c9c70d0c4adc41089126",
+            "sourceColumn": "OrderDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "5604a6f79d6f4c44acf2",
+            "sourceColumn": "CustomerID"
+          },
+          {
+            "name": "ProductID",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "0c6603ef6f0440849075",
+            "sourceColumn": "ProductID"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "formatString": "#,##0",
+            "isHidden": true,
+            "lineageTag": "c17f3da800c242f3afa6",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "DiscountPct",
+            "dataType": "double",
+            "formatString": "0%",
+            "isHidden": true,
+            "lineageTag": "2bbc1f70d455488a9a1b",
+            "sourceColumn": "DiscountPct"
+          },
+          {
+            "name": "PaymentMethod",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "92f53cff97b4433b8f8e",
+            "sourceColumn": "PaymentMethod"
+          },
+          {
+            "name": "ShippingMethod",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "f7dbb5c27dad4d899875",
+            "sourceColumn": "ShippingMethod"
+          },
+          {
+            "name": "OrderStatus",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "fb83d0e6a5364aec9582",
+            "sourceColumn": "OrderStatus"
+          },
+          {
+            "name": "DeliveryDays",
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "0035dbbdbdb740808c6f",
+            "sourceColumn": "DeliveryDays"
+          },
+          {
+            "name": "Rating",
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "89ef99c2fa274311b071",
+            "sourceColumn": "Rating"
+          },
+          {
+            "name": "حالة الطلب",
+            "dataType": "string",
+            "lineageTag": "c23a6968228b4f9ea1cb",
+            "sourceColumn": "حالة الطلب"
+          },
+          {
+            "name": "طريقة الدفع",
+            "dataType": "string",
+            "lineageTag": "c87dc3dde54f4e208c77",
+            "sourceColumn": "طريقة الدفع"
+          },
+          {
+            "name": "طريقة الشحن",
+            "dataType": "string",
+            "lineageTag": "4f0a4db25f9b40b09ef4",
+            "sourceColumn": "طريقة الشحن"
+          }
+        ],
+        "lineageTag": "b7e17dda-de4b-4676-8f00-f012558224ee",
+        "measures": [
+          {
+            "name": "صافي المبيعات",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": [
+              "CALCULATE(",
+              "    SUMX(Orders, Orders[Quantity] * RELATED(Products[UnitPrice]) * (1 - Orders[DiscountPct])),",
+              "    Orders[OrderStatus] = \"Delivered\"",
+              ")"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "d57fb20c42e54204abcf"
+          },
+          {
+            "name": "إجمالي المبيعات قبل الخصم",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": [
+              "CALCULATE(",
+              "    SUMX(Orders, Orders[Quantity] * RELATED(Products[UnitPrice])),",
+              "    Orders[OrderStatus] = \"Delivered\"",
+              ")"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "cc68a1841a5e432c824b"
+          },
+          {
+            "name": "إجمالي الخصم",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": "[إجمالي المبيعات قبل الخصم] - [صافي المبيعات]",
+            "formatString": "#,##0",
+            "lineageTag": "bf1ee4e0699c4f6aa3bf"
+          },
+          {
+            "name": "إجمالي التكلفة",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": [
+              "CALCULATE(",
+              "    SUMX(Orders, Orders[Quantity] * RELATED(Products[UnitCost])),",
+              "    Orders[OrderStatus] = \"Delivered\"",
+              ")"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "5a1d30e720d74d31ba0a"
+          },
+          {
+            "name": "إجمالي الربح",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": "[صافي المبيعات] - [إجمالي التكلفة]",
+            "formatString": "#,##0",
+            "lineageTag": "5560ed6048104f43b47f"
+          },
+          {
+            "name": "هامش الربح %",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": "DIVIDE([إجمالي الربح], [صافي المبيعات])",
+            "formatString": "0.0%",
+            "lineageTag": "c51bcbb0b15e4ef4b43e"
+          },
+          {
+            "name": "متوسط قيمة الطلب",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": "DIVIDE([صافي المبيعات], [الطلبات المكتملة])",
+            "formatString": "#,##0.00",
+            "lineageTag": "b01bb3737d4e4025a86e"
+          },
+          {
+            "name": "القطع المباعة",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": "CALCULATE(SUM(Orders[Quantity]), Orders[OrderStatus] = \"Delivered\")",
+            "formatString": "#,##0",
+            "lineageTag": "0961951a4b124c0fb806"
+          },
+          {
+            "name": "صافي المبيعات الشهر السابق",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": "CALCULATE([صافي المبيعات], DATEADD(DimDate[Date], -1, MONTH))",
+            "formatString": "#,##0",
+            "lineageTag": "2dfc21459c3a4961aba1"
+          },
+          {
+            "name": "نمو المبيعات شهريًا %",
+            "displayFolder": "المبيعات والأرباح",
+            "expression": "DIVIDE([صافي المبيعات] - [صافي المبيعات الشهر السابق], [صافي المبيعات الشهر السابق])",
+            "formatString": "0.0%",
+            "lineageTag": "157592c192d341439d19"
+          },
+          {
+            "name": "عدد الطلبات",
+            "displayFolder": "الطلبات",
+            "expression": "DISTINCTCOUNT(Orders[OrderID])",
+            "formatString": "#,##0",
+            "lineageTag": "77434cdc89024860a1e6"
+          },
+          {
+            "name": "الطلبات المكتملة",
+            "displayFolder": "الطلبات",
+            "expression": "CALCULATE([عدد الطلبات], Orders[OrderStatus] = \"Delivered\")",
+            "formatString": "#,##0",
+            "lineageTag": "1e60bd7afbe845c1bf36"
+          },
+          {
+            "name": "الطلبات الملغاة",
+            "displayFolder": "الطلبات",
+            "expression": "CALCULATE([عدد الطلبات], Orders[OrderStatus] = \"Cancelled\")",
+            "formatString": "#,##0",
+            "lineageTag": "aa9ea6fe31994ffda6d3"
+          },
+          {
+            "name": "الطلبات المرتجعة",
+            "displayFolder": "الطلبات",
+            "expression": "CALCULATE([عدد الطلبات], Orders[OrderStatus] = \"Returned\")",
+            "formatString": "#,##0",
+            "lineageTag": "a00459ebb6b44c679ac7"
+          },
+          {
+            "name": "نسبة الإلغاء",
+            "displayFolder": "الطلبات",
+            "expression": "DIVIDE([الطلبات الملغاة], [عدد الطلبات])",
+            "formatString": "0.0%",
+            "lineageTag": "d0564f274fc74b078e3e"
+          },
+          {
+            "name": "نسبة الإرجاع",
+            "displayFolder": "الطلبات",
+            "expression": "DIVIDE([الطلبات المرتجعة], [عدد الطلبات])",
+            "formatString": "0.0%",
+            "lineageTag": "af0d24a965124fb08c94"
+          },
+          {
+            "name": "قيمة الطلبات الملغاة",
+            "displayFolder": "الطلبات",
+            "expression": [
+              "CALCULATE(",
+              "    SUMX(Orders, Orders[Quantity] * RELATED(Products[UnitPrice]) * (1 - Orders[DiscountPct])),",
+              "    Orders[OrderStatus] = \"Cancelled\"",
+              ")"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "37af1bc5458f45799c13"
+          },
+          {
+            "name": "قيمة الطلبات المرتجعة",
+            "displayFolder": "الطلبات",
+            "expression": [
+              "CALCULATE(",
+              "    SUMX(Orders, Orders[Quantity] * RELATED(Products[UnitPrice]) * (1 - Orders[DiscountPct])),",
+              "    Orders[OrderStatus] = \"Returned\"",
+              ")"
+            ],
+            "formatString": "#,##0",
+            "lineageTag": "39d0e9d66a9d4a31a92b"
+          },
+          {
+            "name": "متوسط التقييم",
+            "displayFolder": "التوصيل والتقييم",
+            "expression": "CALCULATE(AVERAGE(Orders[Rating]), Orders[OrderStatus] = \"Delivered\")",
+            "formatString": "0.00",
+            "lineageTag": "75d83f05eba6436295cc"
+          },
+          {
+            "name": "متوسط أيام التوصيل",
+            "displayFolder": "التوصيل والتقييم",
+            "expression": "CALCULATE(AVERAGE(Orders[DeliveryDays]), Orders[OrderStatus] = \"Delivered\")",
+            "formatString": "0.0",
+            "lineageTag": "fa84e13ebca74f68a4fb"
+          },
+          {
+            "name": "ترتيب المنتج",
+            "displayFolder": "مقاييس مساعدة",
+            "expression": "RANKX(ALLSELECTED(Products[ProductName]), [صافي المبيعات], , DESC, Dense)",
+            "formatString": "0",
+            "lineageTag": "40e3fdd64f024ef9bde2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Orders",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Data\\Bloom_Store_Sales_2025.xlsx\"), null, true),",
+                "    Orders_Sheet = Source{[Item=\"Orders\", Kind=\"Sheet\"]}[Data],",
+                "    PromoteHeaders = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),",
+                "",
+                "    // 1) حذف الصفوف المكررة بالكامل (نفس OrderID في كل الأعمدة)",
+                "    RemoveDuplicates = Table.Distinct(PromoteHeaders, {\"OrderID\"}),",
+                "",
+                "    // 2) ضبط أنواع البيانات",
+                "    ChangeTypes = Table.TransformColumnTypes(RemoveDuplicates, {",
+                "        {\"OrderID\", type text}, {\"OrderDate\", type date}, {\"CustomerID\", type text},",
+                "        {\"ProductID\", type text}, {\"Quantity\", Int64.Type}, {\"DiscountPct\", type number},",
+                "        {\"PaymentMethod\", type text}, {\"ShippingMethod\", type text}, {\"OrderStatus\", type text},",
+                "        {\"DeliveryDays\", Int64.Type}, {\"Rating\", Int64.Type}",
+                "    }),",
+                "",
+                "    // 3) توحيد طريقة الدفع (فراغات + حالة الأحرف + صيغة Cash on Delivery)",
+                "    TrimPayment = Table.TransformColumns(ChangeTypes, {{\"PaymentMethod\", Text.Trim, type text}}),",
+                "    ProperPayment = Table.TransformColumns(TrimPayment, {{\"PaymentMethod\", Text.Proper, type text}}),",
+                "    FixPayment = Table.ReplaceValue(ProperPayment, \"Cash On Delivery\", \"Cash on Delivery\", Replacer.ReplaceText, {\"PaymentMethod\"}),",
+                "",
+                "    // 4) تعويض طريقة الشحن الفارغة دون حذف الطلبات",
+                "    FillShipping = Table.ReplaceValue(FixPayment, null, \"غير محدد\", Replacer.ReplaceValue, {\"ShippingMethod\"}),",
+                "",
+                "    // 5) تنظيف المعرّفات والحالة",
+                "    CleanText = Table.TransformColumns(FillShipping, {",
+                "        {\"OrderID\", Text.Trim, type text},",
+                "        {\"CustomerID\", Text.Trim, type text},",
+                "        {\"ProductID\", Text.Trim, type text},",
+                "        {\"OrderStatus\", each Text.Proper(Text.Trim(_)), type text}",
+                "    }),",
+                "",
+                "    // 6) أعمدة عرض عربية (ترجمة القيم الأصلية دون تغيير المعنى)",
+                "    AddStatusAr = Table.AddColumn(CleanText, \"حالة الطلب\", each",
+                "        if [OrderStatus] = \"Delivered\" then \"مكتمل\"",
+                "        else if [OrderStatus] = \"Cancelled\" then \"ملغى\"",
+                "        else if [OrderStatus] = \"Returned\" then \"مرتجع\"",
+                "        else [OrderStatus], type text),",
+                "    AddPaymentAr = Table.AddColumn(AddStatusAr, \"طريقة الدفع\", each",
+                "        if [PaymentMethod] = \"Credit Card\" then \"بطاقة ائتمان\"",
+                "        else if [PaymentMethod] = \"Cash on Delivery\" then \"الدفع عند الاستلام\"",
+                "        else if [PaymentMethod] = \"Digital Wallet\" then \"محفظة رقمية\"",
+                "        else if [PaymentMethod] = \"Bank Transfer\" then \"تحويل بنكي\"",
+                "        else [PaymentMethod], type text),",
+                "    AddShippingAr = Table.AddColumn(AddPaymentAr, \"طريقة الشحن\", each",
+                "        if [ShippingMethod] = \"Standard\" then \"قياسي\"",
+                "        else if [ShippingMethod] = \"Express\" then \"سريع\"",
+                "        else if [ShippingMethod] = \"Store Pickup\" then \"استلام من المتجر\"",
+                "        else if [ShippingMethod] = \"Not Specified\" then \"غير محدد\"",
+                "        else if [ShippingMethod] = \"غير محدد\" then \"غير محدد\"",
+                "        else [ShippingMethod], type text)",
+                "in",
+                "    AddShippingAr"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Products",
+        "columns": [
+          {
+            "name": "ProductID",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "d23cfa6a198e491fa521",
+            "sourceColumn": "ProductID"
+          },
+          {
+            "name": "ProductName",
+            "dataType": "string",
+            "lineageTag": "763de6463e49490b9c0e",
+            "sourceColumn": "ProductName"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "2e6437703a744318b6b1",
+            "sourceColumn": "Category"
+          },
+          {
+            "name": "SubCategory",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "2d963773caee4016af3e",
+            "sourceColumn": "SubCategory"
+          },
+          {
+            "name": "UnitPrice",
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "isHidden": true,
+            "lineageTag": "b7c79c19975646a88a14",
+            "sourceColumn": "UnitPrice"
+          },
+          {
+            "name": "UnitCost",
+            "dataType": "double",
+            "formatString": "#,##0.00",
+            "isHidden": true,
+            "lineageTag": "e36b3f14170b4faab902",
+            "sourceColumn": "UnitCost"
+          },
+          {
+            "name": "الفئة",
+            "dataType": "string",
+            "lineageTag": "53612c3bafd74e5296e3",
+            "sourceColumn": "الفئة"
+          }
+        ],
+        "lineageTag": "77edba42-bb25-40fb-9407-f3cdc1310ef1",
+        "partitions": [
+          {
+            "name": "Products",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Data\\Bloom_Store_Sales_2025.xlsx\"), null, true),",
+                "    Products_Sheet = Source{[Item=\"Products\", Kind=\"Sheet\"]}[Data],",
+                "    PromoteHeaders = Table.PromoteHeaders(Products_Sheet, [PromoteAllScalars=true]),",
+                "",
+                "    ChangeTypes = Table.TransformColumnTypes(PromoteHeaders, {",
+                "        {\"ProductID\", type text}, {\"ProductName\", type text}, {\"Category\", type text},",
+                "        {\"SubCategory\", type text}, {\"UnitPrice\", type number}, {\"UnitCost\", type number}",
+                "    }),",
+                "",
+                "    TrimText = Table.TransformColumns(ChangeTypes, {",
+                "        {\"ProductID\", Text.Trim, type text},",
+                "        {\"ProductName\", Text.Trim, type text},",
+                "        {\"Category\", Text.Trim, type text},",
+                "        {\"SubCategory\", Text.Trim, type text}",
+                "    }),",
+                "",
+                "    AddCategoryAr = Table.AddColumn(TrimText, \"الفئة\", each",
+                "        if [Category] = \"Home & Kitchen\" then \"المنزل والمطبخ\"",
+                "        else if [Category] = \"Beauty\" then \"الجمال\"",
+                "        else if [Category] = \"Accessories\" then \"الإكسسوارات\"",
+                "        else if [Category] = \"Fashion\" then \"الأزياء\"",
+                "        else if [Category] = \"Kids\" then \"الأطفال\"",
+                "        else [Category], type text)",
+                "in",
+                "    AddCategoryAr"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Customers",
+        "columns": [
+          {
+            "name": "CustomerID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "0edf49f125284f769cc1",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CustomerName",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "167bc91f0bf64015be71",
+            "sourceColumn": "CustomerName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Gender",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "80240e2c2d494494865b",
+            "sourceColumn": "Gender",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AgeGroup",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "2b339362782b4d03b309",
+            "sourceColumn": "AgeGroup",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "b865900528c54c4f9d9e",
+            "sourceColumn": "City",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Country",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "d124492075ce4ebe9a3e",
+            "sourceColumn": "Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SignupDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              },
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "isHidden": true,
+            "lineageTag": "18b16105b0cc4f539553",
+            "sourceColumn": "SignupDate",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Date Hierarchy",
+                  "table": "LocalDateTable_e43339ba-fd98-4830-b8d9-e0654e9b6b86"
+                },
+                "isDefault": true,
+                "relationship": "a20c6f8a-361f-4d78-8735-d0cb583787a3"
+              }
+            ]
+          },
+          {
+            "name": "المدينة",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "fea7fb7ba11a41029d39",
+            "sourceColumn": "المدينة",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d7d8d9c7-d7ad-4e1e-8548-dc4e08b74872",
+        "partitions": [
+          {
+            "name": "Customers",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Data\\Bloom_Store_Sales_2025.xlsx\"), null, true),",
+                "    Customers_Sheet = Source{[Item=\"Customers\", Kind=\"Sheet\"]}[Data],",
+                "    PromoteHeaders = Table.PromoteHeaders(Customers_Sheet, [PromoteAllScalars=true]),",
+                "",
+                "    ChangeTypes = Table.TransformColumnTypes(PromoteHeaders, {",
+                "        {\"CustomerID\", type text}, {\"CustomerName\", type text}, {\"Gender\", type text},",
+                "        {\"AgeGroup\", type text}, {\"City\", type text}, {\"Country\", type text}, {\"SignupDate\", type date}",
+                "    }),",
+                "",
+                "    TrimText = Table.TransformColumns(ChangeTypes, {",
+                "        {\"CustomerID\", Text.Trim, type text},",
+                "        {\"CustomerName\", Text.Trim, type text},",
+                "        {\"Gender\", each Text.Proper(Text.Trim(_)), type text},",
+                "        {\"AgeGroup\", each Text.Trim(_), type text},",
+                "        {\"City\", each Text.Proper(Text.Trim(_)), type text},",
+                "        {\"Country\", each Text.Trim(_), type text}",
+                "    }),",
+                "",
+                "    FillCity = Table.ReplaceValue(TrimText, null, \"غير محدد\", Replacer.ReplaceValue, {\"City\"}),",
+                "    FillAgeGroup = Table.ReplaceValue(FillCity, null, \"غير محدد\", Replacer.ReplaceValue, {\"AgeGroup\"}),",
+                "",
+                "    // مدينة عربية للعرض (المدينة الأصلية محفوظة)",
+                "    AddCityAr = Table.AddColumn(FillAgeGroup, \"المدينة\", each",
+                "        if [City] = \"Sharjah\" then \"الشارقة\"",
+                "        else if [City] = \"Irbid\" then \"إربد\"",
+                "        else if [City] = \"Jeddah\" then \"جدة\"",
+                "        else if [City] = \"Riyadh\" then \"الرياض\"",
+                "        else if [City] = \"Alexandria\" then \"الإسكندرية\"",
+                "        else if [City] = \"Dubai\" then \"دبي\"",
+                "        else if [City] = \"Cairo\" then \"القاهرة\"",
+                "        else if [City] = \"Abu Dhabi\" then \"أبوظبي\"",
+                "        else if [City] = \"Kuwait City\" then \"مدينة الكويت\"",
+                "        else if [City] = \"Hawalli\" then \"حولي\"",
+                "        else if [City] = \"Amman\" then \"عمّان\"",
+                "        else if [City] = \"Al Rayyan\" then \"الريان\"",
+                "        else if [City] = \"Dammam\" then \"الدمام\"",
+                "        else if [City] = \"Doha\" then \"الدوحة\"",
+                "        else \"غير محدد\", type text)",
+                "in",
+                "    AddCityAr"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              },
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "dd/mm/yyyy",
+            "isHidden": true,
+            "lineageTag": "0752ff4ddf334c5b8d15",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Date Hierarchy",
+                  "table": "LocalDateTable_90b66deb-ebfb-44c9-b5e0-3bf277a9ee4b"
+                },
+                "isDefault": true,
+                "relationship": "782e65bb-acca-40cc-9ffe-410629aa26f4"
+              }
+            ]
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "9f74c17fb3b04b55bc56",
+            "sourceColumn": "Year",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "e479d16b51934dcdaca8",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNumber",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "57260060516444cea184",
+            "sourceColumn": "MonthNumber",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "الشهر",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1abe681f86174de1abb0",
+            "sortByColumn": "MonthNumber",
+            "sourceColumn": "الشهر",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "YearMonth",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "b8e8845ebdf547a58290",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "MonthYear",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "8c8e52cee577469eb8c0",
+            "sortByColumn": "YearMonth",
+            "sourceColumn": "MonthYear",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "36dc95a3-5a0f-421b-8adf-7cef9855524c",
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    StartDate = #date(2025, 1, 1),",
+                "    EndDate = #date(2025, 12, 31),",
+                "    NumberOfDays = Duration.Days(EndDate - StartDate) + 1,",
+                "    DateList = List.Dates(StartDate, NumberOfDays, #duration(1, 0, 0, 0)),",
+                "    TableFromList = Table.FromList(DateList, Splitter.SplitByNothing(), {\"Date\"}),",
+                "    ChangedType = Table.TransformColumnTypes(TableFromList, {{\"Date\", type date}}),",
+                "    AddedYear = Table.AddColumn(ChangedType, \"Year\", each Date.Year([Date]), Int64.Type),",
+                "    AddedMonthNumber = Table.AddColumn(AddedYear, \"MonthNumber\", each Date.Month([Date]), Int64.Type),",
+                "    AddedMonthAr = Table.AddColumn(AddedMonthNumber, \"الشهر\", each",
+                "        if [MonthNumber] = 1 then \"يناير\"",
+                "        else if [MonthNumber] = 2 then \"فبراير\"",
+                "        else if [MonthNumber] = 3 then \"مارس\"",
+                "        else if [MonthNumber] = 4 then \"أبريل\"",
+                "        else if [MonthNumber] = 5 then \"مايو\"",
+                "        else if [MonthNumber] = 6 then \"يونيو\"",
+                "        else if [MonthNumber] = 7 then \"يوليو\"",
+                "        else if [MonthNumber] = 8 then \"أغسطس\"",
+                "        else if [MonthNumber] = 9 then \"سبتمبر\"",
+                "        else if [MonthNumber] = 10 then \"أكتوبر\"",
+                "        else if [MonthNumber] = 11 then \"نوفمبر\"",
+                "        else \"ديسمبر\", type text),",
+                "    AddedQuarter = Table.AddColumn(AddedMonthAr, \"Quarter\", each \"Q\" & Text.From(Date.QuarterOfYear([Date])), type text),",
+                "    AddedYearMonth = Table.AddColumn(AddedQuarter, \"YearMonth\", each [Year] * 100 + [MonthNumber], Int64.Type),",
+                "    AddedMonthYear = Table.AddColumn(AddedYearMonth, \"MonthYear\", each [الشهر] & \" \" & Text.From([Year]), type text)",
+                "in",
+                "    AddedMonthYear"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_ac4c169c-7259-48bc-83bb-9b22276b3b8d",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "53702561-0df9-463d-8618-acc0e2ae0df3",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "46114213-af40-4c66-b3a3-0f712a9361aa",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "55d9c942-e344-4757-acd6-bd799376d356",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "4ddc0259-c578-4ea1-a41f-eb6547f6e31a",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "e4c3ee91-d97c-48d4-9a90-cce22cf8cddb",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "1c15529f-8505-41d2-830d-a8dbf9047663",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "418b3858-f586-4ad2-b8c6-daccb405dac9",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "7e890ba4-872a-4e0d-b848-b29bc03f9b26",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "b70e5721-8196-42ea-ba35-bcd6638dbda4",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "d3793126-c1df-4801-bf7f-91e2fb281014",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "a3d0c0eb-67ea-4695-ab56-8e5cb3855a39",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "148da419-5ab4-4268-981e-448d72b00697"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "cea32a9a-af73-47f8-adcb-4c37cf5e409b",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_ac4c169c-7259-48bc-83bb-9b22276b3b8d",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_e43339ba-fd98-4830-b8d9-e0654e9b6b86",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "36370a09-6dcc-4364-b4f7-fcd8b2fd25e2",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "57828dc6-71d7-4f30-af3b-279277db46d3",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "c21e080b-fea7-49a2-b7dc-f60a25a07389",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "b0f94453-33bb-47d4-989f-ce2f2cffe092",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "db1c84b3-090e-4300-ae2d-3680a47021d8",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "d43efaf9-e791-4006-8903-588c0f58fbd8",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "b4bb2193-02fb-4956-8888-9dd9b5c06164",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "16cab9f8-8d16-4be4-b577-03a4eed0efb2",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "a6becec2-7496-44db-ba3e-982dce737563",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "e3c0e23f-f3a3-421b-a07b-acfcf5265ca9",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "68b847b2-fb40-4ceb-933e-ecad3bfad1c4",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "e516dee7-2cb4-49af-9a00-8733edb789c0"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "04b6ec2b-8434-4b72-a023-c5fc1a7978c4",
+        "partitions": [
+          {
+            "name": "LocalDateTable_e43339ba-fd98-4830-b8d9-e0654e9b6b86",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('Customers'[SignupDate])), 1, 1), Date(Year(MAX('Customers'[SignupDate])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      },
+      {
+        "name": "LocalDateTable_90b66deb-ebfb-44c9-b5e0-3bf277a9ee4b",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "8b69051a-83f4-4c93-bf97-e0688df6622b",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "eaf722a7-dea8-4d2b-af0c-e8105071e631",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "9112910a-fe83-48dc-a754-7b1a85523f37",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "51a66f9d-a501-4b8f-95a8-9e7d976fdea8",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "ccfb01e2-b7b0-43b7-9400-6e24e6cbc07a",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "6f3b9dd1-c6cb-403e-8f1d-70e5ceaf1c81",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "9339048b-7ac0-4329-b56f-33624aa39268",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "56c0b76e-67b0-47ec-8169-47ddd3231448",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "4e5074d5-d304-4518-8733-b4c14b7979f3",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "78a933c5-a08a-4d68-b383-b528cb8ba24a",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "88b5886a-d75e-4e82-840e-5eddd220dee8",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "b8d2ebd9-ba17-425c-8364-4eebba7756d8"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "c2ba750c-dcd4-416c-8de7-ffe4561d3595",
+        "partitions": [
+          {
+            "name": "LocalDateTable_90b66deb-ebfb-44c9-b5e0-3bf277a9ee4b",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('DimDate'[Date])), 1, 1), Date(Year(MAX('DimDate'[Date])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      }
+    ]
+  }
+}

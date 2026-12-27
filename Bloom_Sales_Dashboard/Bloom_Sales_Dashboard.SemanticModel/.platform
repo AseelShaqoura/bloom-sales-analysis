@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Bloom_Sales_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d31e6c8e-39e6-4fe9-9dd4-0d27a47b04a5"
+  }
+}

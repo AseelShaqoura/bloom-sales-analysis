@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Bloom Store — التقرير التنفيذي لمبيعات 2025</title>
+<style>
+  :root{
+    --ink:#1c2b2a; --muted:#5f706d; --header:#123b3b; --teal:#1f6f6b; --sage:#7fa89b;
+    --gold:#c8a96a; --terra:#c0715b; --navy:#44607a; --bg:#f3f5f4; --line:#dce4e1; --band:#f8faf9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Tahoma","Arial",sans-serif; color:var(--ink);
+    background:#e9edec; font-size:10.5pt; line-height:1.75; direction:rtl;
+  }
+  .page{
+    width:210mm; min-height:297mm; margin:14px auto; padding:15mm 14mm 16mm;
+    background:#fff; box-shadow:0 2px 14px rgba(18,59,59,.14); position:relative;
+  }
+  .cover-band{
+    background:var(--header); color:#fff; border-radius:10px; padding:18px 20px 16px;
+    margin-bottom:14px;
+  }
+  .cover-band .kicker{font-size:9pt; color:var(--gold); letter-spacing:.5px; font-weight:600}
+  .cover-band h1{margin:2px 0 4px; font-size:21pt; font-weight:700; line-height:1.35}
+  .cover-band p{margin:0; color:#cfe0db; font-size:10pt}
+  .meta{display:flex; justify-content:space-between; gap:10px; margin-top:12px;
+        border-top:1px solid rgba(255,255,255,.18); padding-top:9px; font-size:8.6pt; color:#bcd3cd}
+  .meta b{color:#fff; font-weight:600}
+
+  h2{font-size:13pt; color:var(--header); margin:16px 0 8px; padding-right:11px;
+     border-right:4px solid var(--gold); line-height:1.4}
+  h3{font-size:10.6pt; color:var(--teal); margin:10px 0 5px}
+  p{margin:5px 0}
+  .lead{font-size:10.8pt; color:#263a38}
+  .small{font-size:8.8pt; color:var(--muted); line-height:1.65}
+  .src{font-size:7.8pt; color:#7b8b88}
+
+  /* KPI cards */
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:8px 0 4px}
+  .kpi{border:1px solid var(--line); border-radius:8px; padding:9px 11px 8px; background:#fff;
+       border-top:3px solid var(--sage)}
+  .kpi.dark{background:var(--header); border-color:var(--header); color:#fff}
+  .kpi.dark .lab{color:#bcd3cd} .kpi.dark .sub{color:#9fc0b8}
+  .kpi.gold{border-top-color:var(--gold)}
+  .kpi.terra{border-top-color:var(--terra)}
+  .kpi.navy{border-top-color:var(--navy)}
+  .kpi .lab{font-size:8.4pt; color:var(--muted); margin-bottom:1px}
+  .kpi .val{font-size:15pt; font-weight:700; letter-spacing:.2px; line-height:1.3}
+  .kpi .sub{font-size:7.6pt; color:#82918e}
+
+  /* Key messages */
+  .takeaways{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:6px 0 2px}
+  .take{border:1px solid var(--line); background:var(--band); border-radius:8px; padding:9px 11px; font-size:9.3pt; line-height:1.65}
+  .take b{color:var(--header)}
+  .take .n{display:inline-block; width:19px; height:19px; border-radius:50%; background:var(--teal);
+            color:#fff; text-align:center; font-size:8.4pt; line-height:19px; margin-left:5px; font-weight:700}
+
+  /* tables */
+  table{width:100%; border-collapse:collapse; margin:6px 0 4px; font-size:9pt}
+  th{background:var(--header); color:#fff; padding:5px 7px; text-align:right; font-weight:600; font-size:8.5pt}
+  td{padding:4px 7px; border-bottom:1px solid #e6ecea; text-align:right; vertical-align:middle}
+  tr:nth-child(even) td{background:var(--band)}
+  td.num,th.num{text-align:left; direction:ltr; font-variant-numeric:tabular-nums; white-space:nowrap}
+  tr.total td{font-weight:700; border-top:2px solid var(--header); background:#eef3f1}
+  .tag{display:inline-block; padding:0 6px; border-radius:9px; font-size:7.8pt; font-weight:600}
+  .tag.warn{background:#f7e9e3; color:#a3482f}
+  .tag.ok{background:#e3efeb; color:#1f6f6b}
+  .tag.neu{background:#e9eef3; color:#3c5870}
+
+  /* bar rows */
+  .bars{border:1px solid var(--line); border-radius:8px; padding:9px 12px 7px; margin:7px 0; background:#fff}
+  .bar-row{display:flex; align-items:center; gap:7px; margin:4px 0; font-size:8.6pt}
+  .bar-row .name{width:112px; flex:0 0 112px; color:#2c403e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .bar-row .track{display:block; flex:1; background:#eef2f1; height:13px; border-radius:7px; overflow:hidden; direction:ltr}
+  .bar-row .fill{display:block; height:13px; border-radius:7px; background:var(--teal)}
+  .bar-row .fill.gold{background:var(--gold)}
+  .bar-row .fill.terra{background:var(--terra)}
+  .bar-row .fill.navy{background:var(--navy)}
+  .bar-row .fill.sage{background:var(--sage)}
+  .bar-row .v{width:118px; flex:0 0 118px; text-align:left; direction:ltr; font-variant-numeric:tabular-nums; color:#2c403e; font-weight:600; font-size:8.1pt; white-space:nowrap}
+  .psub{font-size:7.1pt; color:#82918e; line-height:1.2; margin-top:1px}
+
+  /* monthly grid */
+  .months{display:grid; grid-template-columns:repeat(12,1fr); gap:5px; align-items:end;
+          border:1px solid var(--line); border-radius:8px; padding:11px 12px 7px; margin:7px 0 3px; height:130px}
+  .mcol{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%}
+  .mbar{width:70%; border-radius:4px 4px 0 0; background:var(--sage); min-height:2px}
+  .mbar.hi{background:var(--teal)}
+  .mlab{font-size:7.2pt; color:var(--muted); margin-top:3px; white-space:nowrap}
+  .mval{font-size:6.7pt; color:#51625f; direction:ltr; margin-bottom:2px; white-space:nowrap}
+
+  /* recommendation cards */
+  .rec{border:1px solid var(--line); border-radius:9px; padding:11px 13px 9px; margin:9px 0; background:#fff;
+       border-right:5px solid var(--teal); page-break-inside:avoid}
+  .rec.r2{border-right-color:var(--gold)}
+  .rec.r3{border-right-color:var(--navy)}
+  .rec .head{display:flex; align-items:baseline; gap:8px; margin-bottom:4px}
+  .rec .no{font-size:15pt; font-weight:700; color:var(--teal); line-height:1}
+  .rec.r2 .no{color:#a5853e} .rec.r3 .no{color:var(--navy)}
+  .rec h3{margin:0; font-size:12pt; color:var(--header)}
+  .rec .why{font-size:9.4pt; margin:3px 0 6px}
+  .rec .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:11px}
+  .rec .sec-t{font-size:8.4pt; font-weight:700; color:var(--teal); margin:4px 0 2px; letter-spacing:.2px}
+  .rec.r2 .sec-t{color:#a5853e} .rec.r3 .sec-t{color:var(--navy)}
+  .rec ol{margin:2px 0; padding-right:16px; font-size:9pt}
+  .rec ol li{margin:2px 0}
+  .impact{background:var(--band); border:1px solid var(--line); border-radius:7px; padding:7px 9px; font-size:8.8pt; line-height:1.65}
+  .impact b{color:var(--header)}
+  .kpi-line{display:flex; justify-content:space-between; gap:6px; font-size:8.4pt; padding:3px 0; border-bottom:1px dashed #dfe7e4}
+  .kpi-line:last-child{border-bottom:none}
+  .kpi-line span:first-child{color:var(--muted)}
+  .kpi-line span:last-child{font-weight:600; color:var(--header)}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .box{border:1px solid var(--line); border-radius:8px; padding:9px 12px 7px; background:#fff}
+  .box h4{margin:0 0 4px; font-size:9.6pt; color:var(--header)}
+  ul.tight{margin:3px 0; padding-right:16px; font-size:9.1pt}
+  ul.tight li{margin:2px 0}
+
+  .footer{position:absolute; bottom:8mm; right:14mm; left:14mm; display:flex; justify-content:space-between;
+          font-size:7.8pt; color:#8a9996; border-top:1px solid var(--line); padding-top:5px}
+  .callout{border:1px solid #d9c9a4; background:#fbf6ea; border-radius:8px; padding:8px 11px; font-size:9pt; margin:7px 0}
+  .callout b{color:#7a5f25}
+  .avoid{page-break-inside:avoid}
+  .pb{page-break-before:always}
+
+  @media print{
+    body{background:#fff}
+    .page{width:auto; min-height:auto; margin:0; padding:0; box-shadow:none}
+    @page{size:A4; margin:13mm 12mm 14mm}
+    .kpi, .rec, .bars, .box, .take, .months{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===================== HEADER ===================== -->
+  <div class="cover-band">
+    <div class="kicker">تقرير تنفيذي · سري للاستخدام الداخلي</div>
+    <h1>Bloom Store — أداء المبيعات لعام 2025</h1>
+    <p>قراءة تنفيذية في 2,000 طلب و40 منتجًا و300 عميل، مع ثلاث توصيات قابلة للتنفيذ خلال 90 يومًا</p>
+    <div class="meta">
+      <span>المصدر: <b>Bloom_Store_Sales_2025.xlsx</b> (بعد إزالة 14 صفًا مكررًا)</span>
+      <span>الفترة: <b>يناير – ديسمبر 2025</b></span>
+      <span>تاريخ الإعداد: <b>15 ديسمبر 2026</b></span>
+    </div>
+  </div>
+
+  <!-- ===================== EXEC SUMMARY ===================== -->
+  <h2>الملخص التنفيذي</h2>
+  <p class="lead">
+    حقق متجر Bloom خلال عام 2025 <b>صافي مبيعات قدره 114,718.55</b> من <b>1,764 طلبًا مكتملًا</b>،
+    بهامش ربح <b>48.25%</b> (55,346.55). الأداء سليم ومربح، لكنه <b>مركّز ومتقلب</b>:
+    منتج واحد هو Air Fryer 4L يصنع 31.1% من صافي المبيعات، وشهران فقط (مارس ونوفمبر) يصنعان 26.8% من المبيعات السنوية،
+    بينما يخسر المتجر <b>15,512.50</b> في طلبات ملغاة (154) أو مرتجعة (82).
+    أخطر ما في البيانات ليس رقمًا في المبيعات، بل <b>فجوة في القياس</b>: 29.8% من الطلبات المكتملة بلا تقييم،
+    ولا يوجد عمود لسبب الإلغاء أصلًا.
+  </p>
+
+  <div class="kpis">
+    <div class="kpi dark">
+      <div class="lab">صافي المبيعات (المكتملة)</div>
+      <div class="val">114,718.55</div>
+      <div class="sub">إجمالي قبل الخصم 124,663.00</div>
+    </div>
+    <div class="kpi gold">
+      <div class="lab">إجمالي الربح</div>
+      <div class="val">55,346.55</div>
+      <div class="sub">التكلفة 59,372.00</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">هامش الربح</div>
+      <div class="val">48.25%</div>
+      <div class="sub">الخصم 9,944.45 (8.0% من الإجمالي)</div>
+    </div>
+    <div class="kpi navy">
+      <div class="lab">متوسط قيمة الطلب</div>
+      <div class="val">65.03</div>
+      <div class="sub">2,822 قطعة مباعة</div>
+    </div>
+    <div class="kpi">
+      <div class="lab">الطلبات المكتملة</div>
+      <div class="val">1,764</div>
+      <div class="sub">من أصل 2,000 طلب</div>
+    </div>
+    <div class="kpi gold">
+      <div class="lab">متوسط التقييم</div>
+      <div class="val">3.86 / 5</div>
+      <div class="sub">على 1,239 تقييمًا فقط</div>
+    </div>
+    <div class="kpi terra">
+      <div class="lab">نسبة الإلغاء</div>
+      <div class="val">7.70%</div>
+      <div class="sub">154 طلبًا بقيمة 9,813.15</div>
+    </div>
+    <div class="kpi terra">
+      <div class="lab">نسبة الإرجاع</div>
+      <div class="val">4.10%</div>
+      <div class="sub">82 طلبًا بقيمة 5,699.35</div>
+    </div>
+  </div>
+  <div class="src">جميع القيم النقدية بوحدات الملف المصدر كما هي، دون رمز عملة (الملف لا يتضمن حقل عملة).</div>
+
+  <h3>أربع رسائل يجب أن تصل إلى الإدارة</h3>
+  <div class="takeaways">
+    <div class="take"><span class="n">1</span><b>الربحية قوية، لكنها محمية بمنتج واحد.</b> Air Fryer 4L = 31.1% من صافي المبيعات من 11.5% فقط من القطع المباعة. وأول منتجين معًا = 44.3% من المبيعات. أي انقطاع أو منافس على هذا المنتج يظهر فورًا في إجمالي المتجر.</div>
+    <div class="take"><span class="n">2</span><b>الموسمية حادة.</b> مارس (15,692.45) ونوفمبر (15,030.80) يمثلان 26.8% من المبيعات، وأضعف شهر (يوليو: 6,946.55) يقل عن أقوى شهر بنحو 56%. التخطيط للمخزون والتحصيل يجب أن يتبع هذا الإيقاع.</div>
+    <div class="take"><span class="n">3</span><b>11.8% من الطلبات لا تُكتمل.</b> 236 طلبًا (154 ملغى + 82 مرتجعًا) بقيمة 15,512.50. الدفع عند الاستلام والمحفظة الرقمية هما الأكثر عرضة: 10.9% و15.1% على التوالي مقابل 10.4% لبطاقات الائتمان.</div>
+    <div class="take"><span class="n">4</span><b>لا يمكن تشخيص الجودة بدقة اليوم.</b> 525 طلبًا مكتملًا بلا تقييم، ولا يوجد حقل «سبب الإلغاء» في البيانات، و25 طلبًا بلا طريقة شحن، و501 طلب بتاريخ يسبق تسجيل العميل. القرارات التالية تحتاج بيانات أنظف.</div>
+  </div>
+
+  <!-- ===================== 1. FINANCIAL ===================== -->
+  <h2>1 · القراءة المالية: من الإجمالي إلى الربح</h2>
+  <div class="two">
+    <table class="avoid">
+      <thead>
+        <tr><th>البند (الطلبات المكتملة فقط)</th><th class="num">القيمة</th><th class="num">% من صافي المبيعات</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>إجمالي المبيعات قبل الخصم</td><td class="num">124,663.00</td><td class="num">108.7%</td></tr>
+        <tr><td>− الخصومات</td><td class="num">9,944.45</td><td class="num">8.7%</td></tr>
+        <tr><td><b>= صافي المبيعات</b></td><td class="num"><b>114,718.55</b></td><td class="num"><b>100.0%</b></td></tr>
+        <tr><td>− تكلفة البضاعة المباعة</td><td class="num">59,372.00</td><td class="num">51.8%</td></tr>
+        <tr class="total"><td>= إجمالي الربح</td><td class="num">55,346.55</td><td class="num">48.25%</td></tr>
+      </tbody>
+    </table>
+    <div class="box avoid">
+      <h4>ماذا يعني هذا الرقم؟</h4>
+      <ul class="tight">
+        <li>كل 100 وحدة من المبيعات تُتركّب من 92 وحدة صافي مبيعات و8 وحدات خصم.</li>
+        <li>بعد استرداد التكلفة يتبقى <b>48.25</b> ربحًا لكل 100 وحدة مبيعات — هامش صحي لقطاع التجزئة.</li>
+        <li>الخصم وحده يعادل <b>18%</b> من إجمالي الربح السنوي (9,944.45 من 55,346.55)؛ ولذلك فإن أي توسّع في العروض يجب أن يُقاس على الربح لا على المبيعات.</li>
+        <li>متوسط قيمة الطلب 65.03 مع 1.60 قطعة لكل طلب مكتمل تقريبًا (2,822 ÷ 1,764).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== 2. MONTHLY ===================== -->
+  <h2>2 · الأداء الشهري: الموسمية تحكم العام</h2>
+  <div class="months">
+    <!-- heights relative to max 15692.45 => 85px max -->
+    <div class="mcol"><span class="mval">8,596</span><div class="mbar" style="height:47px"></div><span class="mlab">يناير</span></div>
+    <div class="mcol"><span class="mval">6,958</span><div class="mbar" style="height:38px"></div><span class="mlab">فبراير</span></div>
+    <div class="mcol"><span class="mval">15,692</span><div class="mbar hi" style="height:85px"></div><span class="mlab">مارس</span></div>
+    <div class="mcol"><span class="mval">9,901</span><div class="mbar" style="height:54px"></div><span class="mlab">أبريل</span></div>
+    <div class="mcol"><span class="mval">7,947</span><div class="mbar" style="height:43px"></div><span class="mlab">مايو</span></div>
+    <div class="mcol"><span class="mval">7,119</span><div class="mbar" style="height:39px"></div><span class="mlab">يونيو</span></div>
+    <div class="mcol"><span class="mval">6,947</span><div class="mbar" style="height:38px"></div><span class="mlab">يوليو</span></div>
+    <div class="mcol"><span class="mval">8,950</span><div class="mbar" style="height:48px"></div><span class="mlab">أغسطس</span></div>
+    <div class="mcol"><span class="mval">8,064</span><div class="mbar" style="height:44px"></div><span class="mlab">سبتمبر</span></div>
+    <div class="mcol"><span class="mval">8,492</span><div class="mbar" style="height:46px"></div><span class="mlab">أكتوبر</span></div>
+    <div class="mcol"><span class="mval">15,031</span><div class="mbar hi" style="height:81px"></div><span class="mlab">نوفمبر</span></div>
+    <div class="mcol"><span class="mval">11,021</span><div class="mbar" style="height:60px"></div><span class="mlab">ديسمبر</span></div>
+  </div>
+  <div class="src">صافي المبيعات الشهرية للطلبات المكتملة. الأعمدة الداكنة تمثل الذروتين (مارس ونوفمبر).</div>
+
+  <table class="avoid">
+    <thead>
+      <tr><th>الشهر</th><th class="num">إجمالي الطلبات</th><th class="num">مكتملة</th><th class="num">ملغاة</th><th class="num">مرتجعة</th><th class="num">صافي المبيعات</th><th class="num">نسبة الإلغاء</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>يناير</td><td class="num">128</td><td class="num">118</td><td class="num">4</td><td class="num">6</td><td class="num">8,596.15</td><td class="num">3.1%</td></tr>
+      <tr><td>فبراير</td><td class="num">121</td><td class="num">112</td><td class="num">6</td><td class="num">3</td><td class="num">6,958.35</td><td class="num">5.0%</td></tr>
+      <tr><td><b>مارس</b></td><td class="num">251</td><td class="num">229</td><td class="num">13</td><td class="num">9</td><td class="num"><b>15,692.45</b></td><td class="num">5.2%</td></tr>
+      <tr><td>أبريل</td><td class="num">162</td><td class="num">141</td><td class="num">15</td><td class="num">6</td><td class="num">9,900.55</td><td class="num">9.3%</td></tr>
+      <tr><td>مايو</td><td class="num">145</td><td class="num">127</td><td class="num">9</td><td class="num">9</td><td class="num">7,947.20</td><td class="num">6.2%</td></tr>
+      <tr><td>يونيو</td><td class="num">126</td><td class="num">103</td><td class="num">14</td><td class="num">9</td><td class="num">7,119.00</td><td class="num">11.1%</td></tr>
+      <tr><td>يوليو</td><td class="num">123</td><td class="num">105</td><td class="num">11</td><td class="num">7</td><td class="num">6,946.55</td><td class="num">8.9%</td></tr>
+      <tr><td>أغسطس</td><td class="num">151</td><td class="num">136</td><td class="num">10</td><td class="num">5</td><td class="num">8,950.20</td><td class="num">6.6%</td></tr>
+      <tr><td>سبتمبر</td><td class="num">146</td><td class="num">122</td><td class="num">16</td><td class="num">8</td><td class="num">8,063.60</td><td class="num">11.0%</td></tr>
+      <tr><td>أكتوبر</td><td class="num">154</td><td class="num">137</td><td class="num">13</td><td class="num">4</td><td class="num">8,492.30</td><td class="num">8.4%</td></tr>
+      <tr><td><b>نوفمبر</b></td><td class="num">297</td><td class="num">266</td><td class="num">24</td><td class="num">7</td><td class="num"><b>15,030.80</b></td><td class="num">8.1%</td></tr>
+      <tr><td>ديسمبر</td><td class="num">196</td><td class="num">168</td><td class="num">19</td><td class="num">9</td><td class="num">11,021.40</td><td class="num">9.7%</td></tr>
+      <tr class="total"><td>الإجمالي</td><td class="num">2,000</td><td class="num">1,764</td><td class="num">154</td><td class="num">82</td><td class="num">114,718.55</td><td class="num">7.70%</td></tr>
+    </tbody>
+  </table>
+  <p class="small">
+    <b>ملاحظات:</b> مارس ونوفمبر = 26.8% من صافي المبيعات السنوية. متوسط الشهور العشرة الأخرى ≈ 8,400، أي أن الذروة تعادل قرابة ضِعف الشهر العادي.
+    لاحظ أن أعلى نسب إلغاء ليست في أشهر الذروة: يونيو 11.1% وسبتمبر 11.0% وأبريل 9.3% — أي أن جزءًا من الضغط التشغيلي في الذروة نُقل إلى جودة التنفيذ لا إلى الطلبات نفسها.
+  </p>
+
+  <!-- ===================== 3. MIX ===================== -->
+  <h2>3 · أين تتركز المبيعات: الفئات والمنتجات</h2>
+  <div class="two">
+    <div class="bars avoid">
+      <div style="font-size:9.4pt;font-weight:700;color:#123b3b;margin-bottom:3px">صافي المبيعات حسب الفئة</div>
+      <div class="bar-row"><span class="name">المنزل والمطبخ</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v">54,351.15 · 47.4%</span></div>
+      <div class="bar-row"><span class="name">الجمال</span><span class="track"><span class="fill gold" style="width:60.8%"></span></span><span class="v">33,038.05 · 28.8%</span></div>
+      <div class="bar-row"><span class="name">الإكسسوارات</span><span class="track"><span class="fill sage" style="width:20.8%"></span></span><span class="v">11,278.45 · 9.8%</span></div>
+      <div class="bar-row"><span class="name">الأزياء</span><span class="track"><span class="fill sage" style="width:20.1%"></span></span><span class="v">10,911.85 · 9.5%</span></div>
+      <div class="bar-row"><span class="name">الأطفال</span><span class="track"><span class="fill sage" style="width:9.5%"></span></span><span class="v">5,139.05 · 4.5%</span></div>
+      <div class="src" style="margin-top:5px">الفئتان الأولى والثانية = 76.2% من صافي المبيعات.</div>
+    </div>
+    <div class="box avoid">
+      <h4>قراءة سريعة للمزيج</h4>
+      <ul class="tight">
+        <li><b>المنزل والمطبخ</b> هو محرك المتجر (47.4%)، لكن نصفه تقريبًا يقف على منتج واحد (Air Fryer 4L).</li>
+        <li><b>الجمال</b> ثاني أكبر فئة (28.8%) وبها ثلاثة منتجات ضمن أفضل سبعة — فرصة طبيعية لتنويع الاعتماد.</li>
+        <li><b>الإكسسوارات والأزياء</b> متوسطتا الحجم (9.8% و9.5%) وقد تستفيدان من العروض المشتركة لا الخصومات الفردية.</li>
+        <li><b>الأطفال</b> الأصغر (4.5%)؛ ليست أولوية للنمو في 2026.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:6px">
+    <table class="avoid" style="table-layout:fixed; font-size:8.9pt">
+      <thead>
+        <tr><th style="width:7%">#</th><th style="width:43%">المنتج</th><th class="num" style="width:12%">القطع</th><th class="num" style="width:23%">صافي المبيعات</th><th class="num" style="width:15%">الحصة</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><b style="white-space:nowrap">Air Fryer 4L</b><div class="psub">المنزل والمطبخ</div></td><td class="num">324</td><td class="num">35,700.00</td><td class="num"><b>31.1%</b></td></tr>
+        <tr><td>2</td><td><b style="white-space:nowrap">Hydrating Face Cream</b><div class="psub">الجمال</div></td><td class="num">586</td><td class="num">15,114.40</td><td class="num"><b>13.2%</b></td></tr>
+        <tr><td>3</td><td>Rose Oud Perfume<div class="psub">الجمال</div></td><td class="num">89</td><td class="num">5,733.00</td><td class="num">5.0%</td></tr>
+        <tr><td>4</td><td>Mini Crossbody Bag<div class="psub">الإكسسوارات</div></td><td class="num">120</td><td class="num">5,251.20</td><td class="num">4.6%</td></tr>
+        <tr><td>5</td><td>Sunscreen SPF50<div class="psub">الجمال</div></td><td class="num">190</td><td class="num">3,850.00</td><td class="num">3.4%</td></tr>
+        <tr><td>6</td><td>Wall Art Frame<div class="psub">المنزل والمطبخ</div></td><td class="num">95</td><td class="num">3,542.00</td><td class="num">3.1%</td></tr>
+        <tr><td>7</td><td>Electric Kettle<div class="psub">المنزل والمطبخ</div></td><td class="num">96</td><td class="num">3,454.20</td><td class="num">3.0%</td></tr>
+        <tr class="total"><td colspan="3">أفضل 7 منتجات</td><td class="num">72,644.80</td><td class="num">63.3%</td></tr>
+      </tbody>
+    </table>
+    <div class="box avoid">
+      <h4>مخاطر التركّز في المنتجات</h4>
+      <ul class="tight">
+        <li><b>Air Fryer 4L</b> يحقق 31.1% من المبيعات من 324 قطعة فقط (11.5% من القطع المباعة). هذا يعني سعرًا مرتفعًا نسبيًا وطلبًا مركّزًا.</li>
+        <li>أفضل منتجين معًا = <b>44.3%</b> من صافي المبيعات؛ وأفضل 7 منتجات = <b>63.3%</b>.</li>
+        <li>في المقابل، منتج مثل <b>Hydrating Face Cream</b> يبيع 586 قطعة (ضعف قطع Air Fryer) لكنه يحقق أقل من نصف قيمته — أي أن الطلب على الجمال أوسع وأكثر تكرارًا.</li>
+        <li>الخلاصة: <b>الاعتماد على منتج واحد خطر</b>، والفرصة في رفع قيمة سلة الجمال وربطها بمنتجات المنزل.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== 4. GEGRAPHY + PAYMENTS ===================== -->
+  <h2>4 · الجغرافيا وطرق الدفع</h2>
+  <div class="two">
+    <div class="bars avoid">
+      <div style="font-size:9.4pt;font-weight:700;color:#123b3b;margin-bottom:3px">أعلى 8 مدن (69.6% من صافي المبيعات)</div>
+      <div class="bar-row"><span class="name">الشارقة</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v">12,455.80 · 10.9%</span></div>
+      <div class="bar-row"><span class="name">إربد</span><span class="track"><span class="fill" style="width:88.7%"></span></span><span class="v">11,045.55 · 9.6%</span></div>
+      <div class="bar-row"><span class="name">جدة</span><span class="track"><span class="fill" style="width:88.6%"></span></span><span class="v">11,033.65 · 9.6%</span></div>
+      <div class="bar-row"><span class="name">الرياض</span><span class="track"><span class="fill navy" style="width:79.6%"></span></span><span class="v">9,914.45 · 8.6%</span></div>
+      <div class="bar-row"><span class="name">الإسكندرية</span><span class="track"><span class="fill navy" style="width:77.5%"></span></span><span class="v">9,650.75 · 8.4%</span></div>
+      <div class="bar-row"><span class="name">دبي</span><span class="track"><span class="fill navy" style="width:76.7%"></span></span><span class="v">9,556.60 · 8.3%</span></div>
+      <div class="bar-row"><span class="name">القاهرة</span><span class="track"><span class="fill sage" style="width:67.6%"></span></span><span class="v">8,418.10 · 7.3%</span></div>
+      <div class="bar-row"><span class="name">أبوظبي</span><span class="track"><span class="fill sage" style="width:62.1%"></span></span><span class="v">7,731.40 · 6.7%</span></div>
+    </div>
+    <div class="bars avoid">
+      <div style="font-size:9.4pt;font-weight:700;color:#123b3b;margin-bottom:3px">طرق الدفع (حصة صافي المبيعات)</div>
+      <div class="bar-row"><span class="name">بطاقة ائتمان</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v">48,507.70 · 42.3%</span></div>
+      <div class="bar-row"><span class="name">الدفع عند الاستلام</span><span class="track"><span class="fill gold" style="width:63.8%"></span></span><span class="v">30,964.00 · 27.0%</span></div>
+      <div class="bar-row"><span class="name">محفظة رقمية</span><span class="track"><span class="fill sage" style="width:62.5%"></span></span><span class="v">25,461.40 · 22.2%</span></div>
+      <div class="bar-row"><span class="name">تحويل بنكي</span><span class="track"><span class="fill sage" style="width:20.2%"></span></span><span class="v">9,785.45 · 8.5%</span></div>
+      <div class="src" style="margin-top:7px">
+        <b>معدل عدم الاكتمال (إلغاء + إرجاع) حسب طريقة الدفع:</b><br>
+        المحفظة الرقمية <b>15.1%</b> (9.5% إلغاء + 5.6% إرجاع) · التحويل البنكي 12.9% · الدفع عند الاستلام 10.9% · بطاقة الائتمان <b>10.4%</b> (الأفضل).
+      </div>
+    </div>
+  </div>
+  <p class="small">
+    لا توجد مدينة واحدة تهيمن: الفارق بين الأولى (الشارقة 10.9%) والثامنة (أبوظبي 6.7%) أقل من 4.2 نقطة، ما يعني أن الطلب موزّع جغرافيًا بشكل متوازن نسبيًا،
+    وأن قرارات التوسع يجب أن تُبنى على الربحية لكل مدينة لا على حجم المبيعات وحده (الملف لا يحتوي على تكلفة شحن لكل مدينة).
+  </p>
+
+  <!-- ===================== 5. QUALITY ===================== -->
+  <h2>5 · جودة الطلبات والخدمة: أين يتسرّب النمو؟</h2>
+  <div class="two">
+    <table class="avoid">
+      <thead>
+        <tr><th>حالة الطلب</th><th class="num">العدد</th><th class="num">النسبة</th><th class="num">القيمة</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="tag ok">مكتمل</span> Delivered</td><td class="num">1,764</td><td class="num">88.2%</td><td class="num">114,718.55</td></tr>
+        <tr><td><span class="tag warn">ملغى</span> Cancelled</td><td class="num">154</td><td class="num">7.7%</td><td class="num">9,813.15</td></tr>
+        <tr><td><span class="tag warn">مرتجع</span> Returned</td><td class="num">82</td><td class="num">4.1%</td><td class="num">5,699.35</td></tr>
+        <tr class="total"><td>الإجمالي</td><td class="num">2,000</td><td class="num">100%</td><td class="num">130,231.05</td></tr>
+      </tbody>
+    </table>
+    <div class="box avoid">
+      <h4>توزيع التقييمات (1,239 تقييمًا متاحًا)</h4>
+      <ul class="tight">
+        <li><b>5 نجوم:</b> 499 (40.3%) · <b>4 نجوم:</b> 365 (29.5%) · <b>3 نجوم:</b> 172 (13.9%)</li>
+        <li><b>نجمتان:</b> 104 (8.4%) · <b>نجمة واحدة:</b> 99 (8.0%)</li>
+        <li>التقييمات المنخفضة (1–2) = <b>203 تقييمًا (16.4%)</b> من إجمالي المقيّمين.</li>
+        <li>متوسط التقييم <b>3.86 / 5</b>؛ لكن 525 طلبًا مكتملًا (29.8%) لم يُقيَّم أصلًا، لذا الرقم يميل إلى من اختار المشاركة.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="two" style="margin-top:6px">
+    <div class="box avoid">
+      <h4>أوقات التوصيل حسب طريقة الشحن (للطلبات المكتملة)</h4>
+      <ul class="tight">
+        <li><b>استلام من المتجر:</b> 0 يوم (194 طلبًا) — تجربة «فورية» بلا تكلفة شحن ظاهرة.</li>
+        <li><b>سريع:</b> 1.95 يوم (587 طلبًا) · <b>قياسي:</b> 5.94 يوم (1,194 طلبًا).</li>
+        <li><b>المتوسط العام:</b> 4.19 يومًا على 1,764 طلبًا مكتملًا.</li>
+        <li>25 طلبًا بلا طريقة شحن (1.25%) و3 منها ملغاة؛ المشكلة صغيرة لكنها قابلة للإصلاح فورًا.</li>
+      </ul>
+    </div>
+    <div class="callout avoid">
+      <b>ما لا تقوله البيانات:</b> الملف لا يحتوي على «سبب الإلغاء» أو «سبب الإرجاع»، ولا على تكلفة الشحن أو العملة.
+      لذلك نعرف <u>حجم</u> التسرّب (15,512.50) ولا نعرف <u>سببه</u>. هذه أول فجوة يجب إغلاقها في 2026،
+      وإلا ستظل أي خطة لخفض الإلغاء تخمينًا.
+    </div>
+  </div>
+
+  <!-- ===================== 6. DATA QUALITY ===================== -->
+  <h2>6 · ما فعلناه بالبيانات قبل التحليل (شفافية كاملة)</h2>
+  <table class="avoid" style="font-size:8.6pt">
+    <thead>
+      <tr><th style="width:24%">المشكلة في الملف الخام</th><th class="num" style="width:9%">العدد</th><th style="width:34%">المعالجة</th><th>الأثر</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>صفوف مكررة بالكامل (نفس OrderID وكل القيم)</td><td class="num">14</td><td>حذف التكرار مع الاحتفاظ بأول نسخة</td><td>منع تضخيم المبيعات؛ الطلبات من 2,014 إلى 2,000</td></tr>
+      <tr><td>طريقة الدفع بـ 11 صيغة مختلفة (مسافات، حالة أحرف…)</td><td class="num">—</td><td>توحيد النص إلى 4 طرق قياسية</td><td>إمكانية تحليل طرق الدفع بموثوقية</td></tr>
+      <tr><td>طريقة الشحن فارغة</td><td class="num">25</td><td>تعبئة «غير محدد» بدل حذف الطلب</td><td>الحفاظ على 25 طلبًا ضمن المبيعات</td></tr>
+      <tr><td>مدة التوصيل فارغة (كلها طلبات ملغاة)</td><td class="num">154</td><td>تُركت فارغة؛ المتوسط للمكتملة فقط</td><td>عدم خفض متوسط التوصيل بسبب الإلغاء</td></tr>
+      <tr><td>التقييم فارغ: 154 ملغى + 82 مرتجع + 525 مكتمل بلا تقييم</td><td class="num">761</td><td>تُرك فارغًا؛ المتوسط على 1,239 تقييمًا</td><td>تجنّب احتساب الفراغ كصفر</td></tr>
+      <tr><td>المدينة فارغة (18 عميلًا) والفئة العمرية فارغة (12 عميلًا)</td><td class="num">30</td><td>تعبئة «غير محدد»</td><td>عدم إسقاط عملاء أو طلبات</td></tr>
+      <tr><td>طلبات بتاريخ يسبق تاريخ تسجيل العميل (SignupDate)</td><td class="num">501</td><td>لم تُحذف؛ لم يُستخدم SignupDate في أي تحليل</td><td>مؤشر خلل في نظام التسجيل يحتاج تصحيحًا</td></tr>
+      <tr><td>تعارض منطقي: لا يوجد عمود عملة ولا سبب إلغاء</td><td class="num">—</td><td>عرض القيم كوحدات نقدية دون رمز</td><td>لا نسب إلى عملة غير مؤكدة</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===================== 7. RECOMMENDATIONS ===================== -->
+  <h2 class="pb">7 · التوصيات الثلاث (قابلة للتنفيذ خلال 90 يومًا)</h2>
+  <p class="lead" style="margin-bottom:2px">
+    كل توصية أدناه مبنية على رقم من البيانات نفسها، وتُقاس بمؤشر واحد معروف المصدر.
+    الأثر المتوقع <u>حساب توضيحي</u> لتحويل النسبة إلى قيمة نفترض ثبات الطلب ومتوسط قيمة الطلب، وليس وعدًا أو هدفًا مُلزمًا.
+  </p>
+
+  <!-- R1 -->
+  <div class="rec avoid">
+    <div class="head"><span class="no">01</span><h3>أوقِف تسرّب الطلبات: خفض الإلغاء والإرجاع من 11.8% إلى ~9%</h3></div>
+    <p class="why">
+      <b>لماذا الآن؟</b> 236 طلبًا من أصل 2,000 لا تكتمل (154 ملغى + 82 مرتجعًا)، بقيمة <b>15,512.50</b> = 13.5% من صافي المبيعات.
+      والمحفظة الرقمية (22.2% من المبيعات) هي الأسوأ: 15.1% من طلباتها لا تكتمل مقابل 10.4% لبطاقات الائتمان.
+    </p>
+    <div class="grid">
+      <div>
+        <div class="sec-t">الخطوات</div>
+        <ol>
+          <li><b>تأكيد فوري لطلبات المحفظة الرقمية والدفع عند الاستلام</b> عبر واتساب/رسالة خلال ساعة من الطلب، مع زر «تأكيد / تعديل / إلغاء».</li>
+          <li><b>تسجيل «سبب الإلغاء/الإرجاع»</b> في نظام الطلبات (قائمة منسدلة إلزامية عند التغيير) — حاليًا غير موجود إطلاقًا.</li>
+          <li><b>تدقيق أسبوعي لأكثر 3 منتجات إرجاعًا</b> (وصف المنتج، جودة التغليف، صور المنتج) وربطها بالتقييمات المنخفضة (203 تقييمات 1–2 نجمة).</li>
+          <li><b>تحويل متكرري الإلغاء</b> (نفس العميل/العنوان) إلى تأكيد مسبق أو دفع إلكتروني فقط.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="impact">
+          <b>المؤشر المستهدف</b><br>
+          <div class="kpi-line"><span>نسبة عدم الاكتمال (حاليًا 11.8%)</span><span>المستهدف: ≤ 9.0%</span></div>
+          <div class="kpi-line"><span>حصة المحفظة الرقمية (حاليًا 15.1%)</span><span>المستهدف: ≤ 10.5%</span></div>
+          <div class="kpi-line"><span>تغطية حقل السبب (حاليًا 0%)</span><span>المستهدف: 100%</span></div>
+          <div class="kpi-line"><span>المسؤول المقترح</span><span>عمليات الطلبات + خدمة العملاء</span></div>
+          <div class="kpi-line"><span>الإطار الزمني</span><span>30 يومًا للتأكيد · 90 يومًا للخفض</span></div>
+          <div style="margin-top:6px">
+            <b>الأثر المتوقع (توضيحي):</b> خفض عدم الاكتمال من 11.8% إلى 9.0% يعني نحو 56 طلبًا إضافيًا مكتملًا سنويًا
+            بقيمة تقارب <b>3,680</b> وحدة نقدية (بمتوسط قيمة الطلب غير المكتمل 65.73)؛
+            وخفض الإلغاء وحده بمقدار الثلث يعيد ما يقارب <b>3,270</b>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R2 -->
+  <div class="rec r2 avoid">
+    <div class="head"><span class="no">02</span><h3>قلّل الاعتماد على منتج واحد وارفع متوسط قيمة الطلب</h3></div>
+    <p class="why">
+      <b>لماذا الآن؟</b> Air Fryer 4L وحده = <b>31.1%</b> من صافي المبيعات من 11.5% فقط من القطع المباعة، وأفضل منتجين = <b>44.3%</b>.
+      أي انقطاع في المخزون أو منافس سعري يظهر مباشرة في إجمالي المتجر. في المقابل، الجمال (28.8% من المبيعات) يبيع 586 قطعة من Hydrating Face Cream وحده (ضعف عدد قطع Air Fryer).
+      متوسط قيمة الطلب 65.03 فقط مع 1.60 قطعة لكل طلب مكتمل.
+    </p>
+    <div class="grid">
+      <div>
+        <div class="sec-t">الخطوات</div>
+        <ol>
+          <li><b>حِزم عابرة للفئات</b> (Air Fryer + منتج جمال أو مطبخي) بسعر حزمة بسيط بدل خفض سعر المنتج الرئيسي — الخصم الحالي يعادل 18% من الربح السنوي.</li>
+          <li><b>«أضف إلى طلبك»</b> على صفحة المنتج الرئيسي (منتجات الجمال الأكثر تكرارًا: Sunscreen SPF50، Hydrating Face Cream).</li>
+          <li><b>مخزون أمان محسوب</b> لـ Air Fryer 4L قبل مارس ونوفمبر، ومعه خطة بديلة (بديل أو طراز أعلى) إن نفد.</li>
+          <li><b>تقارير شهرية لأعلى 7 منتجات</b> (63.3% من المبيعات) مع تنبيه إذا تجاوز أي منتج 25% من المبيعات.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="impact">
+          <b>المؤشر المستهدف</b><br>
+          <div class="kpi-line"><span>متوسط قيمة الطلب (حاليًا 65.03)</span><span>المستهدف: 70+</span></div>
+          <div class="kpi-line"><span>حصة المنتج الأول (حاليًا 31.1%)</span><span>المستهدف: ≤ 25%</span></div>
+          <div class="kpi-line"><span>منتجات فوق 6% حصة (حاليًا 2)</span><span>المستهدف: 4+</span></div>
+          <div class="kpi-line"><span>المسؤول المقترح</span><span>التسويق + إدارة المنتجات</span></div>
+          <div class="kpi-line"><span>الإطار الزمني</span><span>60 يومًا للحزم · 90 يومًا للقياس</span></div>
+          <div style="margin-top:6px">
+            <b>الأثر المتوقع (توضيحي):</b> كل زيادة بمقدار <b>وحدة واحدة</b> في متوسط قيمة الطلب = <b>1,764</b> وحدة نقدية سنويًا على نفس عدد الطلبات المكتملة.
+            بلوغ 70 يعيد قرابة <b>8,760</b> دون الحاجة إلى طلبات جديدة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- R3 -->
+  <div class="rec r3 avoid">
+    <div class="head"><span class="no">03</span><h3>أغلِق فجوات البيانات: ما لا يُقاس لا يمكن تحسينه</h3></div>
+    <p class="why">
+      <b>لماذا الآن؟</b> 525 طلبًا مكتملًا (29.8%) بلا تقييم، ولا يوجد حقل لسبب الإلغاء، و25 طلبًا بلا طريقة شحن،
+      و501 طلب (25.1%) بتاريخ يسبق تسجيل العميل، والملف بلا عمود عملة. هذه ليست مشاكل تجميلية: هي التي تحدد ما إذا كانت التوصيتان 1 و2 ستنجحان أم لا.
+    </p>
+    <div class="grid">
+      <div>
+        <div class="sec-t">الخطوات</div>
+        <ol>
+          <li><b>طلب تقييم بعد التسليم</b> (رابط واتساب/إشعار التطبيق) مع حافز بسيط للطلب التالي؛ الهدف رفع التغطية من 70.2% إلى 85%+ خلال 90 يومًا.</li>
+          <li><b>قوائم منسدلة إلزامية</b> لطريقة الدفع وطريقة الشحن (لا نص حر) وإلزام حقل طريقة الشحن عند إنشاء الطلب.</li>
+          <li><b>قاعدة تحقق في النظام:</b> لا يمكن أن يكون تاريخ الطلب قبل تاريخ تسجيل العميل؛ وتصحيح الـ501 سجلًا الحالي مع فريق البيانات.</li>
+          <li><b>حقل «العملة» وحقل «سبب الإلغاء»</b> في نظام الطلبات، وتقرير شهري لجودة البيانات بجانب التقرير المالي.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="impact">
+          <b>المؤشر المستهدف</b><br>
+          <div class="kpi-line"><span>تغطية التقييم (حاليًا 70.2%)</span><span>المستهدف: ≥ 85%</span></div>
+          <div class="kpi-line"><span>طلبات بلا طريقة شحن (حاليًا 25)</span><span>المستهدف: 0</span></div>
+          <div class="kpi-line"><span>طلبات تسبق التسجيل (حاليًا 501)</span><span>المستهدف: 0</span></div>
+          <div class="kpi-line"><span>المسؤول المقترح</span><span>فريق البيانات + تقنية المعلومات</span></div>
+          <div class="kpi-line"><span>الإطار الزمني</span><span>30 يومًا للقوائم والحقول · 90 يومًا للتنظيف</span></div>
+          <div style="margin-top:6px">
+            <b>الأثر المتوقع (توضيحي):</b> لا يظهر كرقم مبيعات فوري، لكنه شرط لجعل قياس الإلغاء والإرجاع والتقييم موثوقًا،
+            وتقدير أي تحسّن لاحق بمؤشر واحد بدل التخمين.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 8. ROADMAP ===================== -->
+  <h2>8 · خارطة الطريق التنفيذية</h2>
+  <table class="avoid">
+    <thead>
+      <tr><th style="width:14%">المرحلة</th><th style="width:39%">ماذا يُنجَز؟</th><th style="width:27%">المؤشر الذي يُقاس أسبوعيًا</th><th>المسؤول</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>0–30 يومًا</b></td><td>تأكيد طلبات المحفظة/الدفع عند الاستلام · إضافة حقلَي سبب الإلغاء والعملة · قوائم منسدلة إلزامية · قاعدة التحقق من التواريخ</td><td>نسبة تأكيد الطلبات · تغطية حقل السبب · الطلبات بلا طريقة شحن</td><td>العمليات + تقنية المعلومات</td></tr>
+      <tr><td><b>31–60 يومًا</b></td><td>إطلاق أول حزم عابرة للفئات · «أضف إلى طلبك» على صفحة Air Fryer · طلب التقييم بعد التسليم · تدقيق أكثر 3 منتجات إرجاعًا</td><td>متوسط قيمة الطلب · نسبة الإلغاء · تغطية التقييم</td><td>التسويق + المنتجات</td></tr>
+      <tr><td><b>61–90 يومًا</b></td><td>مراجعة أثر الحزم والتقييمات · خطة مخزون مارَس/نوفمبر 2026 · لوحة متابعة شهرية للتوصيات الثلاث</td><td>متوسط التقييم · حصة المنتج الأول · نسبة عدم الاكتمال</td><td>الإدارة التنفيذية</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===================== 9. METHOD ===================== -->
+  <h2>9 · المنهجية والحدود</h2>
+  <div class="two">
+    <div class="box avoid">
+      <h4>التعريفات المستخدمة</h4>
+      <ul class="tight">
+        <li><b>صافي المبيعات:</b> مجموع (الكمية × سعر الوحدة × (1 − نسبة الخصم)) للطلبات بحالة Delivered فقط.</li>
+        <li><b>الطلبات الملغاة والمرتجعة:</b> تُعرض منفصلة في مؤشرات الجودة والطلبات، ولا تدخل في صافي المبيعات أو التكلفة أو الربح.</li>
+        <li><b>التكلفة:</b> الكمية × تكلفة الوحدة من جدول المنتجات. <b>الربح:</b> صافي المبيعات − التكلفة.</li>
+        <li><b>متوسط التقييم:</b> يُحسب على التقييمات المتاحة فقط (1,239). <b>متوسط التوصيل:</b> على الطلبات المكتملة فقط.</li>
+        <li><b>نِسب الإلغاء والإرجاع:</b> من إجمالي الطلبات (2,000) لا من المكتملة.</li>
+      </ul>
+    </div>
+    <div class="box avoid">
+      <h4>حدود يجب قراءتها مع الأرقام</h4>
+      <ul class="tight">
+        <li>الملف المصدر <b>لا يحتوي على عملة</b>؛ جميع القيم وحدات نقدية كما وردت.</li>
+        <li>لا يحتوي على <b>سبب الإلغاء/الإرجاع</b> ولا على تكلفة الشحن؛ لذلك التحليل وصفي لا سببي.</li>
+        <li>لا توجد أهداف بيع أو ميزانيات في الملف؛ كل المقارنات داخلية بين الفترات والفئات.</li>
+        <li>تقييمات 29.8% من الطلبات المكتملة غير متاحة، وقد يكون أصحابها مختلفين في الرضا.</li>
+        <li>تاريخ التسجيل (SignupDate) غير موثوق (501 طلب يسبقه) ولم يُستخدم في أي تحليل.</li>
+        <li>الملف يغطي 2025 فقط؛ لا توجد مقارنة سنوية (YoY).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="src" style="margin-top:10px">
+    <b>المرفقات:</b> Bloom_Sales_Dashboard.pbix (لوحة Power BI تفاعلية بصفحتين) · Bloom_Store_Sales_2025_Clean.xlsx (بيانات نظيفة + سجل جودة + ملخص مؤشرات + جداول مساندة) ·
+    Bloom_Calm_Theme.json (هوية الألوان) · دليل الاستخدام العربي · مكتبة مقاييس DAX.
+  </div>
+
+  <div class="footer">
+    <span>Bloom Store · التقرير التنفيذي لمبيعات 2025</span>
+    <span>أُعدّ من Bloom_Store_Sales_2025.xlsx · 15 ديسمبر 2026</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+{
+  "name": "Bloom Calm Executive",
+  "dataColors": [
+    "#1F6F6B",
+    "#7FA89B",
+    "#C8A96A",
+    "#C0715B",
+    "#44607A",
+    "#A98494",
+    "#8C9A6B",
+    "#D8C8A8",
+    "#5C7C8A",
+    "#A9B4B1"
+  ],
+  "foreground": "#1C2B2A",
+  "foregroundNeutralSecondary": "#5F706D",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F3F5F4",
+  "backgroundNeutral": "#DCE4E1",
+  "tableAccent": "#1F6F6B",
+  "good": "#4E8A6E",
+  "neutral": "#C8A96A",
+  "bad": "#C0715B",
+  "maximum": "#1F6F6B",
+  "minimum": "#D8C8A8",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#123B3B"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10.5,
+      "color": "#123B3B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5F706D"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#153B39"
+    },
+    "dataTitle": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#123B3B"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE4E1"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "labels": [
+          {
+            "fontSize": 8.5,
+            "color": {
+              "solid": {
+                "color": "#3F5350"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true,
+            "fontSize": 8,
+            "labelColor": {
+              "solid": {
+                "color": "#5F706D"
+              }
+            },
+            "showAxisTitle": false,
+            "gridlineShow": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": true,
+            "fontSize": 8,
+            "labelColor": {
+              "solid": {
+                "color": "#5F706D"
+              }
+            },
+            "showAxisTitle": false,
+            "gridlineColor": {
+              "solid": {
+                "color": "#EDF1EF"
+              }
+            },
+            "gridlineStyle": "solid",
+            "gridlineShow": true
+          }
+        ],
+        "legend": [
+          {
+            "show": true,
+            "position": "RightCenter",
+            "fontSize": 8.5,
+            "labelColor": {
+              "solid": {
+                "color": "#3F5350"
+              }
+            },
+            "showTitle": false
+          }
+        ]
+      }
+    },
+    "donutChart": {
+      "*": {
+        "legend": [
+          {
+            "show": true,
+            "position": "BottomCenter",
+            "fontSize": 8,
+            "showTitle": false
+          }
+        ],
+        "labels": [
+          {
+            "show": false
+          }
+        ],
+        "slices": [
+          {
+            "innerRadiusRatio": 62
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "rowPadding": 3,
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#EDF1EF"
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": "#EDF1EF"
+              }
+            }
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#123B3B"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#F2F6F4"
+              }
+            },
+            "fontSize": 8.5,
+            "bold": true
+          }
+        ],
+        "values": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1C2B2A"
+              }
+            },
+            "fontSize": 8.5,
+            "backColorPrimary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#F8FAF9"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
